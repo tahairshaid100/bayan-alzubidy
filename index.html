@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayan Odeh | UI/UX Designer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              bg: '#1a1410',
+              card: '#2a1f1a',
+              surface: '#3d2e25'
+            },
+            warm: {
+              primary: '#c4956a',
+              light: '#d4a97a',
+              soft: '#e8c9a8',
+              gold: '#b8864a',
+              cream: '#f5e6d3'
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #1a1410; color: #fff; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1a1410; }
+    ::-webkit-scrollbar-thumb { background: #c4956a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4a97a; }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+    }
+
+    .glow-warm {
+      box-shadow: 0 0 30px rgba(196, 149, 106, 0.3), 0 0 60px rgba(196, 149, 106, 0.1);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #c4956a, #d4a97a, #e8c9a8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #1a1410 0%, #2a1f1a 30%, #3d2e25 60%, #1a1410 100%);
+      position: relative;
+    }
+
+    .hero-gradient::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(45deg, transparent 40%, rgba(196, 149, 106, 0.06) 50%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .typed-cursor { color: #c4956a; font-weight: 300; }
+
+    /* Glowing orbs */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.7; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+    .animate-fadeIn { animation: fadeIn 0.6s ease-out forwards; }
+
+    /* Project card hover */
+    .project-card { transition: all 0.4s ease; }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(196, 149, 106, 0.2); }
+
+    /* Social icon hover */
+    .social-icon { transition: all 0.3s ease; }
+    .social-icon:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(196, 149, 106, 0.3); }
+
+    /* Nav active */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #c4956a;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* Mobile nav */
+    .mobile-nav {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-nav.open { transform: translateX(0); }
+
+    /* Hamburger animation */
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      margin: 6px 0;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+    /* Skill card icon container */
+    .skill-icon-wrap {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid rgba(196, 149, 106, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .skill-icon-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(196, 149, 106, 0.1);
+    }
+
+    /* Progress bar for skills */
+    .skill-bar-container {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c4956a, #d4a97a);
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* Section divider */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #c4956a, #d4a97a);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2">
+        <span class="text-sm font-medium text-gray-300 hidden sm:block">Bayan Odeh</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link text-gray-300 hover:text-white transition-colors text-sm">Home</a>
+        <a href="#about" class="nav-link text-gray-300 hover:text-white transition-colors text-sm">About</a>
+        <a href="#skills" class="nav-link text-gray-300 hover:text-white transition-colors text-sm">Skills</a>
+        <a href="#projects" class="nav-link text-gray-300 hover:text-white transition-colors text-sm">Projects</a>
+        <a href="#contact" class="nav-link text-gray-300 hover:text-white transition-colors text-sm">Contact</a>
+      </div>
+      <button id="menuBtn" class="md:hidden hamburger relative z-50">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div id="mobileNav" class="mobile-nav fixed top-0 right-0 h-full w-72 bg-dark-bg/95 backdrop-blur-xl z-40 border-l border-white/10">
+    <div class="flex flex-col items-center justify-center h-full gap-8">
+      <a href="#home" class="mobile-link text-gray-300 hover:text-white transition-colors text-lg" onclick="closeMenu()">Home</a>
+      <a href="#about" class="mobile-link text-gray-300 hover:text-white transition-colors text-lg" onclick="closeMenu()">About</a>
+      <a href="#skills" class="mobile-link text-gray-300 hover:text-white transition-colors text-lg" onclick="closeMenu()">Skills</a>
+      <a href="#projects" class="mobile-link text-gray-300 hover:text-white transition-colors text-lg" onclick="closeMenu()">Projects</a>
+      <a href="#contact" class="mobile-link text-gray-300 hover:text-white transition-colors text-lg" onclick="closeMenu()">Contact</a>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+    <div class="glow-orb w-96 h-96 bg-warm-primary/30 top-1/4 -left-48 animate-pulse-glow"></div>
+    <div class="glow-orb w-64 h-64 bg-warm-light/20 bottom-1/4 right-0 animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="glow-orb w-48 h-48 bg-warm-soft/10 top-1/2 right-1/4 animate-float" style="animation-delay: 1s;"></div>
+
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div style="background: linear-gradient(135deg, transparent 45%, rgba(196, 149, 106, 0.06) 50%, transparent 55%);"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 flex items-center gap-8 lg:gap-16 min-h-screen py-24">
+      <!-- Left: Glass Card -->
+      <div class="flex-1 animate-fadeInUp">
+        <div class="glass-card p-6 md:p-10 max-w-lg">
+          <h1 class="font-display text-3xl md:text-4xl font-bold text-white mb-3">HI, I'm Bayan</h1>
+          <div class="h-8 mb-6">
+            <span id="typed-role" class="text-xl md:text-2xl font-medium text-gradient"></span>
+            <span class="typed-cursor">|</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-8">
+            UI/UX Designer with a Bachelor's degree in Computer Science and strong passion for creating user-friendly digital experiences. Trained in UI/UX Design at Luminus Technical University College with hands-on experience in wireframing, prototyping, and interface design using Figma.
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3">
+              <a href="https://wa.me/962772750543" target="_blank" class="social-icon w-9 h-9 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 hover:bg-green-500 hover:text-white transition-all">
+                <i class="fab fa-whatsapp text-sm"></i>
+              </a>
+              <a href="mailto:Bayanalzubidy@gmail.com" class="social-icon w-9 h-9 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 hover:bg-red-500 hover:text-white transition-all">
+                <i class="fab fa-google text-sm"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/bayan-odeh/" target="_blank" class="social-icon w-9 h-9 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 hover:bg-blue-500 hover:text-white transition-all">
+                <i class="fab fa-linkedin-in text-sm"></i>
+              </a>
+            </div>
+            <a href="#contact" class="ml-auto px-5 py-2.5 rounded-full border border-white/20 text-sm text-white hover:bg-white/10 transition-all">
+              My Resume
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Avatar -->
+      <div class="hidden lg:flex flex-1 items-center justify-center animate-fadeInUp" style="animation-delay: 0.3s;">
+        <div class="relative">
+          <div class="w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-warm-primary/30 glow-warm">
+            <img src="1760050583463.png" alt="Bayan Odeh" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -top-4 -right-4 w-14 h-14 bg-warm-primary/20 rounded-full flex items-center justify-center animate-float">
+            <i class="fas fa-paint-brush text-warm-light text-lg"></i>
+          </div>
+          <div class="absolute -bottom-4 -left-4 w-12 h-12 bg-warm-light/20 rounded-full flex items-center justify-center animate-float" style="animation-delay: 2s;">
+            <i class="fas fa-pen-nib text-warm-soft text-base"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-warm-primary text-lg"></i>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="py-24 relative">
+    <div class="glow-orb w-72 h-72 bg-warm-primary/10 top-0 right-0 animate-pulse-glow"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">About Me</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <!-- Left: Info Card -->
+        <div class="glass-card p-8">
+          <h3 class="text-2xl font-bold text-white mb-4">Professional Profile</h3>
+          <p class="text-gray-400 leading-relaxed mb-6">
+            UI/UX Designer with a Bachelor's degree in Computer Science and strong passion for creating user-friendly digital experiences. Trained in UI/UX Design at Luminus Technical University College (LTUC) with hands-on experience in wireframing, prototyping, and interface design using Figma.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 text-gray-300">
+              <i class="fas fa-map-marker-alt text-warm-primary w-5"></i>
+              <span>Irbid, Jordan</span>
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <i class="fas fa-envelope text-warm-primary w-5"></i>
+              <span>Bayanalzubidy@gmail.com</span>
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <i class="fas fa-phone text-warm-primary w-5"></i>
+              <span>+962 77 27 50 543</span>
+            </div>
+            <div class="flex items-center gap-3 text-gray-300">
+              <i class="fas fa-graduation-cap text-warm-primary w-5"></i>
+              <span>B.Sc. Computer Science (2010-2013)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Experience & Certifications -->
+        <div class="space-y-6">
+          <div class="glass-card p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-warm-primary/20 flex items-center justify-center">
+                <i class="fas fa-briefcase text-warm-primary"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white">Experience</h4>
+            </div>
+            <div class="space-y-5">
+              <div class="border-l-2 border-warm-primary pl-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h5 class="text-white font-medium">UI/UX Design Trainee</h5>
+                    <p class="text-gray-500 text-sm">Luminus Technical University College (LTUC)</p>
+                  </div>
+                  <span class="text-warm-primary text-xs font-medium">Apr - Oct 2025</span>
+                </div>
+                <p class="text-gray-400 text-sm mt-2">6-month intensive UI/UX Design training program focused on designing real projects and interactive interfaces using Figma.</p>
+              </div>
+              <div class="border-l-2 border-warm-primary/50 pl-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h5 class="text-white font-medium">Training of Trainers (TOT)</h5>
+                    <p class="text-gray-500 text-sm">Focus Academy for Consulting and Training</p>
+                  </div>
+                  <span class="text-warm-primary text-xs font-medium">2019 - 2020</span>
+                </div>
+                <p class="text-gray-400 text-sm mt-2">4-month training program focused on preparing and delivering interactive training sessions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-warm-primary/20 flex items-center justify-center">
+                <i class="fas fa-certificate text-warm-primary"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white">Certifications</h4>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-300">ICD (Internet and Computing Core)</span>
+                <span class="text-warm-primary text-xs font-medium">2026</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-300">ICDL (International Computer Driving License)</span>
+                <span class="text-warm-primary text-xs font-medium">2023</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-300">UI/UX Design Certificate - LTUC</span>
+                <span class="text-warm-primary text-xs font-medium">2025</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-300">Printing & Data Entry Course</span>
+                <span class="text-warm-primary text-xs font-medium">2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills" class="py-24 relative bg-dark-bg">
+    <div class="glow-orb w-80 h-80 bg-warm-primary/10 bottom-0 left-1/4 animate-pulse-glow"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">My Skills</h2>
+        <div class="section-divider"></div>
+        <p class="text-gray-400 mt-4">Tools and technologies I work with</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        <!-- Figma -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fab fa-figma text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Figma</span>
+          <span class="text-warm-primary text-xs text-center">Wireframing & Prototyping</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="95"></div>
+          </div>
+        </div>
+
+        <!-- UI/UX Design -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-palette text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">UI/UX Design</span>
+          <span class="text-warm-primary text-xs text-center">Interface Design</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="90"></div>
+          </div>
+        </div>
+
+        <!-- Wireframing -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-drafting-compass text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Wireframing</span>
+          <span class="text-warm-primary text-xs text-center">Low-fidelity</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="88"></div>
+          </div>
+        </div>
+
+        <!-- Prototyping -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-mobile-alt text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Prototyping</span>
+          <span class="text-warm-primary text-xs text-center">Interactive</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="85"></div>
+          </div>
+        </div>
+
+        <!-- MS Office -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-file-word text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">MS Office</span>
+          <span class="text-warm-primary text-xs text-center">Word, Excel, PPT</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="90"></div>
+          </div>
+        </div>
+
+        <!-- HTML/CSS -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fab fa-html5 text-2xl text-orange-500 group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">HTML/CSS</span>
+          <span class="text-warm-primary text-xs text-center">Web Design</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="70"></div>
+          </div>
+        </div>
+
+        <!-- Data Entry -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-keyboard text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Data Entry</span>
+          <span class="text-warm-primary text-xs text-center">Arabic & English</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="92"></div>
+          </div>
+        </div>
+
+        <!-- Communication -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-comments text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Communication</span>
+          <span class="text-warm-primary text-xs text-center">Team Collaboration</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="88"></div>
+          </div>
+        </div>
+
+        <!-- Teamwork -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-users text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Teamwork</span>
+          <span class="text-warm-primary text-xs text-center">Collaboration</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="90"></div>
+          </div>
+        </div>
+
+        <!-- Presentation -->
+        <div class="glass-card p-5 flex flex-col items-center gap-3 hover:border-warm-primary/30 transition-all group">
+          <div class="skill-icon-wrap">
+            <i class="fas fa-chalkboard-teacher text-2xl text-warm-light group-hover:scale-110 transition-transform"></i>
+          </div>
+          <span class="text-white text-sm font-medium text-center">Presentation</span>
+          <span class="text-warm-primary text-xs text-center">Design Concepts</span>
+          <div class="skill-bar-container w-full">
+            <div class="skill-bar-fill" data-width="85"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-24 relative">
+    <div class="glow-orb w-64 h-64 bg-warm-primary/10 top-1/2 right-0 animate-pulse-glow"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">My Projects</h2>
+        <div class="section-divider"></div>
+        <p class="text-gray-400 mt-4">Design work from my training and practice</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        
+       
+
+        <!-- Project 3 -->
+        <div class="project-card glass-card overflow-hidden">
+          <div class="relative h-52 overflow-hidden bg-gradient-to-br from-warm-primary/20 to-dark-card flex items-center justify-center">
+            <div class="text-center">
+              <i class="fas fa-layer-group text-4xl text-warm-primary mb-3"></i>
+              <h4 class="text-white font-medium">Design System</h4>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">Design System & Components</h3>
+            <p class="text-gray-400 text-sm mb-4">Building reusable UI component libraries and design tokens for consistent and scalable design systems.</p>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Figma</span>
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Components</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-green-400">Scalable <i class="fas fa-check ml-1"></i></span>
+              <a href="#contact" class="text-warm-primary text-sm hover:text-warm-light transition-colors">View Details <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card glass-card overflow-hidden">
+          <div class="relative h-52 overflow-hidden bg-gradient-to-br from-warm-primary/20 to-dark-card flex items-center justify-center">
+            <div class="text-center">
+              <i class="fas fa-mobile-alt text-4xl text-warm-primary mb-3"></i>
+              <h4 class="text-white font-medium">App Redesign</h4>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">App Usability Redesign</h3>
+            <p class="text-gray-400 text-sm mb-4">Redesigning existing applications with improved user experience, navigation patterns, and accessibility features.</p>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">UX Research</span>
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Redesign</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-green-400">User-Centered <i class="fas fa-check ml-1"></i></span>
+              <a href="#contact" class="text-warm-primary text-sm hover:text-warm-light transition-colors">View Details <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-24 relative bg-dark-bg">
+    <div class="glow-orb w-72 h-72 bg-warm-primary/10 top-1/3 left-0 animate-pulse-glow"></div>
+    <div class="glow-orb w-48 h-48 bg-warm-light/10 bottom-0 right-1/4 animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">Get in Touch</h2>
+        <div class="section-divider"></div>
+        <p class="text-gray-400 mt-4">Have a project in mind? Let's work together!</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div>
+          <div class="glass-card p-8">
+            <h3 class="text-xl font-bold text-white mb-6">Contact Information</h3>
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-warm-primary/20 flex items-center justify-center shrink-0">
+                  <i class="fas fa-envelope text-warm-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-500 text-sm">Email</p>
+                  <a href="mailto:Bayanalzubidy@gmail.com" class="text-white hover:text-warm-primary transition-colors">Bayanalzubidy@gmail.com</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-warm-primary/20 flex items-center justify-center shrink-0">
+                  <i class="fas fa-phone text-warm-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-500 text-sm">Phone</p>
+                  <a href="tel:+962772750543" class="text-white hover:text-warm-primary transition-colors">+962 77 27 50 543</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-warm-primary/20 flex items-center justify-center shrink-0">
+                  <i class="fas fa-map-marker-alt text-warm-primary"></i>
+                </div>
+                <div>
+                  <p class="text-gray-500 text-sm">Location</p>
+                  <p class="text-white">Irbid, Jordan</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <p class="text-gray-500 text-sm mb-4">Follow me on</p>
+              <div class="flex items-center gap-3">
+                <a href="https://wa.me/962772750543" target="_blank" class="social-icon w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 hover:bg-green-500 hover:text-white transition-all">
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="mailto:Bayanalzubidy@gmail.com" class="social-icon w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 hover:bg-red-500 hover:text-white transition-all">
+                  <i class="fab fa-google"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/bayan-odeh/" class="social-icon w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 hover:bg-blue-500 hover:text-white transition-all">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div>
+          <form id="contactForm" class="glass-card p-8">
+            <h3 class="text-xl font-bold text-white mb-6">Send a Message</h3>
+            <div class="space-y-5">
+              <input type="text" placeholder="Full Name" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-warm-primary focus:outline-none transition-colors" required />
+              <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-warm-primary focus:outline-none transition-colors" required />
+              <textarea rows="4" placeholder="Your Message" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-warm-primary focus:outline-none transition-colors resize-none" required></textarea>
+              <button type="submit" class="w-full py-3 rounded-lg bg-warm-primary text-white font-medium hover:bg-warm-light transition-all hover:shadow-lg hover:shadow-warm-primary/25 active:scale-[0.98]">
+                <i class="fas fa-paper-plane mr-2"></i> Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="text-gray-400 text-sm">Bayan Odeh | UI/UX Designer</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/962772750543" class="text-gray-500 hover:text-green-400 transition-colors"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:Bayanalzubidy@gmail.com" class="text-gray-500 hover:text-red-400 transition-colors"><i class="fab fa-google"></i></a>
+          <a href="https://www.linkedin.com/in/bayan-odeh/" class="text-gray-500 hover:text-blue-400 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p class="text-gray-500 text-xs">&copy; 2025 Bayan Odeh. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0"></script>
+  <script>
+    // === Typed.js ===
+    const typed = new Typed('#typed-role', {
+      strings: ['UI/UX Designer', 'Wireframing', 'Prototyping', 'Interface Design', 'User Experience'],
+      typeSpeed: 60,
+      backSpeed: 40,
+      backDelay: 2000,
+      loop: true,
+      showCursor: false
+    });
+
+    // === Navbar scroll effect ===
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-dark-bg/80', 'backdrop-blur-xl', 'border-b', 'border-white/5');
+      } else {
+        navbar.classList.remove('bg-dark-bg/80', 'backdrop-blur-xl', 'border-b', 'border-white/5');
+      }
+    });
+
+    // === Mobile menu ===
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      menuBtn.classList.remove('active');
+      mobileNav.classList.remove('open');
+    }
+
+    // === Skill bars animation ===
+    const skillBars = document.querySelectorAll('.skill-bar-fill');
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const width = bar.getAttribute('data-width');
+          setTimeout(() => {
+            bar.style.width = width + '%';
+          }, 200);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    skillBars.forEach(bar => skillObserver.observe(bar));
+
+    // === Active nav link on scroll ===
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active', 'text-white');
+        link.classList.add('text-gray-300');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active', 'text-white');
+          link.classList.remove('text-gray-300');
+        }
+      });
+    });
+
+    // === Contact form ===
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.innerHTML = '<i class="fas fa-check mr-2"></i> Message Sent!';
+      btn.classList.add('bg-green-600');
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> Send Message';
+        btn.classList.remove('bg-green-600');
+        e.target.reset();
+      }, 3000);
+    });
+
+    // === Parallax effect ===
+    window.addEventListener('mousemove', (e) => {
+      const orbs = document.querySelectorAll('.glow-orb');
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      orbs.forEach((orb, i) => {
+        const factor = (i + 1) * 0.5;
+        orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+      });
+    });
+
+    // === Reveal on scroll for sections ===
+    const revealElements = document.querySelectorAll('.glass-card, .project-card');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
