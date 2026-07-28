@@ -114,6 +114,33 @@
     .project-card { transition: all 0.4s ease; }
     .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(196, 149, 106, 0.2); }
 
+    .project-media { position: relative; overflow: hidden; border-radius: 1rem; }
+    .project-media img, .project-media video, .project-media iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .project-thumb {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: zoom-in;
+    }
+    .project-thumb:hover { transform: scale(1.04); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+
+    .gallery-modal {
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .gallery-modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .gallery-nav-btn {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
     /* Social icon hover */
     .social-icon { transition: all 0.3s ease; }
     .social-icon:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(196, 149, 106, 0.3); }
@@ -536,50 +563,118 @@
         <p class="text-gray-400 mt-4">Design work from my training and practice</p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8">
-        
-       
+      <div class="grid lg:grid-cols-2 gap-8">
 
-        <!-- Project 3 -->
+        <!-- Project 1 -->
         <div class="project-card glass-card overflow-hidden">
-          <div class="relative h-52 overflow-hidden bg-gradient-to-br from-warm-primary/20 to-dark-card flex items-center justify-center">
-            <div class="text-center">
-              <i class="fas fa-layer-group text-4xl text-warm-primary mb-3"></i>
-              <h4 class="text-white font-medium">Design System</h4>
+          <div class="project-media h-64 bg-gradient-to-br from-warm-primary/20 to-dark-card">
+            <img src="sev/proj1/1.png" alt="Project 1 preview" class="gallery-open w-full h-full object-cover cursor-zoom-in" data-gallery="proj1" data-images="sev/proj1/1.png|sev/proj1/2.png|sev/proj1/3.png" data-title="Project 1 - Visual Concepts" data-index="0" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/90 text-xs font-semibold text-white">Visual Design</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-white backdrop-blur">Gallery</span>
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-lg font-semibold text-white mb-2">Design System & Components</h3>
-            <p class="text-gray-400 text-sm mb-4">Building reusable UI component libraries and design tokens for consistent and scalable design systems.</p>
-            <div class="flex items-center gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Figma</span>
-              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Components</span>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold text-white">Project 1 - Visual Concepts</h3>
+              <span class="text-xs text-warm-primary">Images</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">A polished collection of visual concepts and interface ideas presented with a clean, modern aesthetic.</p>
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <img src="sev/proj1/1.png" alt="Project 1 image 1" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj1" data-images="sev/proj1/1.png|sev/proj1/2.png|sev/proj1/3.png" data-title="Project 1 - Concept 1" data-index="0" />
+              <img src="sev/proj1/2.png" alt="Project 1 image 2" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj1" data-images="sev/proj1/1.png|sev/proj1/2.png|sev/proj1/3.png" data-title="Project 1 - Concept 2" data-index="1" />
+              <img src="sev/proj1/3.png" alt="Project 1 image 3" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj1" data-images="sev/proj1/1.png|sev/proj1/2.png|sev/proj1/3.png" data-title="Project 1 - Concept 3" data-index="2" />
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-xs text-green-400">Scalable <i class="fas fa-check ml-1"></i></span>
-              <a href="#contact" class="text-warm-primary text-sm hover:text-warm-light transition-colors">View Details <i class="fas fa-arrow-right ml-1"></i></a>
+              <span class="text-xs text-green-400">Professional presentation</span>
+              <a href="sev/proj1/1.png" target="_blank" class="text-warm-primary text-sm hover:text-warm-light transition-colors">Open Gallery <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-card overflow-hidden">
+          <div class="project-media h-64 bg-gradient-to-br from-warm-primary/20 to-dark-card">
+            <iframe src="sev/proj2/Chalet spot.pdf" title="Project 2 PDF preview" class="w-full h-full" loading="lazy"></iframe>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/90 text-xs font-semibold text-white">PDF</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-white backdrop-blur">Document</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold text-white">Project 2 - Chalet Spot</h3>
+              <span class="text-xs text-warm-primary">PDF</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">A structured project document presented in a clean and readable format for easy review and sharing.</p>
+            <div class="flex items-center gap-2 mb-4 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Portfolio</span>
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Presentation</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-green-400">Ready to share</span>
+              <a href="sev/proj2/Chalet spot.pdf" target="_blank" class="text-warm-primary text-sm hover:text-warm-light transition-colors">Open PDF <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-card overflow-hidden">
+          <div class="project-media h-64 bg-gradient-to-br from-warm-primary/20 to-dark-card">
+            <img src="sev/proj3/1.png" alt="Project 3 preview" class="gallery-open w-full h-full object-cover cursor-zoom-in" data-gallery="proj3" data-images="sev/proj3/1.png|sev/proj3/2.png|sev/proj3/3.png|sev/proj3/4.png|sev/proj3/5.png" data-title="Project 3 - Interface Collection" data-index="0" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/90 text-xs font-semibold text-white">UI Showcase</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-white backdrop-blur">Image Set</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold text-white">Project 3 - Interface Collection</h3>
+              <span class="text-xs text-warm-primary">Images</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">A refined set of screens and layout ideas that reflects strong visual hierarchy and design consistency.</p>
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <img src="sev/proj3/1.png" alt="Project 3 image 1" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj3" data-images="sev/proj3/1.png|sev/proj3/2.png|sev/proj3/3.png|sev/proj3/4.png|sev/proj3/5.png" data-title="Project 3 - Screen 1" data-index="0" />
+              <img src="sev/proj3/2.png" alt="Project 3 image 2" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj3" data-images="sev/proj3/1.png|sev/proj3/2.png|sev/proj3/3.png|sev/proj3/4.png|sev/proj3/5.png" data-title="Project 3 - Screen 2" data-index="1" />
+              <img src="sev/proj3/3.png" alt="Project 3 image 3" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj3" data-images="sev/proj3/1.png|sev/proj3/2.png|sev/proj3/3.png|sev/proj3/4.png|sev/proj3/5.png" data-title="Project 3 - Screen 3" data-index="2" />
+              <img src="sev/proj3/4.png" alt="Project 3 image 4" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj3" data-images="sev/proj3/1.png|sev/proj3/2.png|sev/proj3/3.png|sev/proj3/4.png|sev/proj3/5.png" data-title="Project 3 - Screen 4" data-index="3" />
+              <img src="sev/proj3/5.png" alt="Project 3 image 5" class="gallery-open project-thumb h-20 w-full rounded-lg object-cover" data-gallery="proj3" data-images="sev/proj3/1.png|sev/proj3/2.png|sev/proj3/3.png|sev/proj3/4.png|sev/proj3/5.png" data-title="Project 3 - Screen 5" data-index="4" />
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-green-400">Clean UI flow</span>
+              <a href="sev/proj3/1.png" target="_blank" class="text-warm-primary text-sm hover:text-warm-light transition-colors">Explore <i class="fas fa-arrow-right ml-1"></i></a>
             </div>
           </div>
         </div>
 
         <!-- Project 4 -->
         <div class="project-card glass-card overflow-hidden">
-          <div class="relative h-52 overflow-hidden bg-gradient-to-br from-warm-primary/20 to-dark-card flex items-center justify-center">
-            <div class="text-center">
-              <i class="fas fa-mobile-alt text-4xl text-warm-primary mb-3"></i>
-              <h4 class="text-white font-medium">App Redesign</h4>
+          <div class="project-media h-64 bg-gradient-to-br from-warm-primary/20 to-dark-card">
+            <video class="w-full h-full object-cover" controls playsinline>
+              <source src="sev/proj4/1.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 flex gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/90 text-xs font-semibold text-white">Video</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-white backdrop-blur">Demo</span>
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-lg font-semibold text-white mb-2">App Usability Redesign</h3>
-            <p class="text-gray-400 text-sm mb-4">Redesigning existing applications with improved user experience, navigation patterns, and accessibility features.</p>
-            <div class="flex items-center gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">UX Research</span>
-              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Redesign</span>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold text-white">Project 4 - Motion Showcase</h3>
+              <span class="text-xs text-warm-primary">Video</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">A short interactive demo that highlights the project in motion and adds a dynamic presentation layer.</p>
+            <div class="flex items-center gap-2 mb-4 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Motion</span>
+              <span class="px-3 py-1 rounded-full bg-warm-primary/10 text-warm-light text-xs">Demo</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-xs text-green-400">User-Centered <i class="fas fa-check ml-1"></i></span>
-              <a href="#contact" class="text-warm-primary text-sm hover:text-warm-light transition-colors">View Details <i class="fas fa-arrow-right ml-1"></i></a>
+              <span class="text-xs text-green-400">Playable preview</span>
+              <a href="sev/proj4/1.mp4" target="_blank" class="text-warm-primary text-sm hover:text-warm-light transition-colors">Watch Video <i class="fas fa-arrow-right ml-1"></i></a>
             </div>
           </div>
         </div>
@@ -668,6 +763,34 @@
     </div>
   </section>
 
+  <!-- ==================== IMAGE GALLERY MODAL ==================== -->
+  <div id="galleryModal" class="gallery-modal fixed inset-0 z-[100] items-center justify-center bg-black/85 backdrop-blur-xl px-4 py-6">
+    <div class="relative w-full max-w-6xl">
+      <button id="closeGalleryModal" class="gallery-nav-btn absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-black/40 border border-white/15 text-white hover:bg-white/10 transition-all">
+        <i class="fas fa-times"></i>
+      </button>
+      <button id="prevGalleryImage" class="gallery-nav-btn absolute left-3 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-black/40 border border-white/15 text-white hover:bg-white/10 transition-all">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button id="nextGalleryImage" class="gallery-nav-btn absolute right-3 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-black/40 border border-white/15 text-white hover:bg-white/10 transition-all">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="rounded-2xl overflow-hidden border border-white/10 bg-dark-card/90 shadow-2xl">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/20">
+          <div>
+            <p id="galleryTitle" class="text-white font-medium">Project Preview</p>
+            <p id="galleryCount" class="text-xs text-gray-400">1 / 1</p>
+          </div>
+          <div class="text-warm-primary text-sm"><i class="fas fa-images mr-2"></i>Studio View</div>
+        </div>
+        <div class="p-3 sm:p-4 flex items-center justify-center bg-black/20">
+          <img id="galleryImage" src="" alt="Project preview" class="max-h-[70vh] w-full object-contain rounded-xl" />
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== FOOTER ==================== -->
   <footer class="py-8 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-6">
@@ -680,23 +803,43 @@
           <a href="mailto:Bayanalzubidy@gmail.com" class="text-gray-500 hover:text-red-400 transition-colors"><i class="fab fa-google"></i></a>
           <a href="https://www.linkedin.com/in/bayan-odeh/" class="text-gray-500 hover:text-blue-400 transition-colors"><i class="fab fa-linkedin-in"></i></a>
         </div>
-        <p class="text-gray-500 text-xs">&copy; 2025 Bayan Odeh. All rights reserved.</p>
+        <p class="text-gray-500 text-xs">&copy; 2026 Bayan Odeh. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <!-- ==================== JAVASCRIPT ==================== -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0"></script>
   <script>
-    // === Typed.js ===
-    const typed = new Typed('#typed-role', {
-      strings: ['UI/UX Designer', 'Wireframing', 'Prototyping', 'Interface Design', 'User Experience'],
-      typeSpeed: 60,
-      backSpeed: 40,
-      backDelay: 2000,
-      loop: true,
-      showCursor: false
-    });
+    // === Local typing effect ===
+    const roleEl = document.getElementById('typed-role');
+    const roles = ['UI/UX Designer', 'Wireframing', 'Prototyping', 'Interface Design', 'User Experience'];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const currentRole = roles[roleIndex];
+      roleEl.textContent = currentRole.slice(0, charIndex);
+
+      if (!deleting && charIndex < currentRole.length) {
+        charIndex++;
+        setTimeout(typeLoop, 70);
+      } else if (!deleting && charIndex === currentRole.length) {
+        deleting = true;
+        setTimeout(typeLoop, 1400);
+      } else if (deleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeLoop, 40);
+      } else {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        setTimeout(typeLoop, 300);
+      }
+    }
+
+    if (roleEl) {
+      typeLoop();
+    }
 
     // === Navbar scroll effect ===
     const navbar = document.getElementById('navbar');
@@ -800,6 +943,88 @@
       el.style.transform = 'translateY(20px)';
       el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
       revealObserver.observe(el);
+    });
+
+    // === Gallery modal ===
+    const galleryModal = document.getElementById('galleryModal');
+    const galleryImage = document.getElementById('galleryImage');
+    const galleryTitle = document.getElementById('galleryTitle');
+    const galleryCount = document.getElementById('galleryCount');
+    const closeGalleryModal = document.getElementById('closeGalleryModal');
+    const prevGalleryImage = document.getElementById('prevGalleryImage');
+    const nextGalleryImage = document.getElementById('nextGalleryImage');
+    const galleryOpeners = document.querySelectorAll('.gallery-open');
+
+    let activeGalleryItems = [];
+    let activeGalleryIndex = 0;
+
+    function openGallery(items, index) {
+      if (!items.length) return;
+      activeGalleryItems = items;
+      activeGalleryIndex = index;
+      const item = items[index];
+      galleryImage.src = item.src || item.getAttribute('src');
+      galleryImage.alt = item.alt || item.getAttribute('alt') || 'Project preview';
+      galleryTitle.textContent = item.dataset.title || 'Project Preview';
+      galleryCount.textContent = `${index + 1} / ${items.length}`;
+      galleryModal.classList.add('show');
+      galleryModal.classList.remove('hidden');
+      galleryModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+      galleryModal.classList.remove('show');
+      galleryModal.classList.add('hidden');
+      galleryModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    galleryOpeners.forEach((item) => {
+      item.addEventListener('click', () => {
+        const images = (item.dataset.images || '').split('|').filter(Boolean);
+        let items = [];
+
+        if (images.length) {
+          items = images.map((src) => {
+            const img = new Image();
+            img.src = src;
+            img.alt = item.alt || item.getAttribute('alt') || 'Project preview';
+            img.dataset.title = item.dataset.title || 'Project Preview';
+            return img;
+          });
+        } else {
+          const group = item.dataset.gallery;
+          items = Array.from(document.querySelectorAll(`.gallery-open[data-gallery="${group}"]`));
+        }
+
+        const index = images.length ? Math.max(0, parseInt(item.dataset.index || '0', 10)) : (Array.from(document.querySelectorAll(`.gallery-open[data-gallery="${item.dataset.gallery}"]`)).findIndex((el) => el === item));
+        openGallery(items, index >= 0 ? index : 0);
+      });
+    });
+
+    closeGalleryModal.addEventListener('click', closeGallery);
+    galleryModal.addEventListener('click', (e) => {
+      if (e.target === galleryModal) closeGallery();
+    });
+
+    prevGalleryImage.addEventListener('click', () => {
+      if (!activeGalleryItems.length) return;
+      const nextIndex = (activeGalleryIndex - 1 + activeGalleryItems.length) % activeGalleryItems.length;
+      openGallery(activeGalleryItems, nextIndex);
+    });
+
+    nextGalleryImage.addEventListener('click', () => {
+      if (!activeGalleryItems.length) return;
+      const nextIndex = (activeGalleryIndex + 1) % activeGalleryItems.length;
+      openGallery(activeGalleryItems, nextIndex);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!galleryModal.classList.contains('show')) return;
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowRight') nextGalleryImage.click();
+      if (e.key === 'ArrowLeft') prevGalleryImage.click();
     });
   </script>
 </body>
